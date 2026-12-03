@@ -10,6 +10,8 @@ const ogImg = new URL(OG_IMAGE, SITE_URL).toString();
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://code.jquery.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://formspree.io https://challenges.cloudflare.com; form-action 'self' https://formspree.io; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <meta name="robots" content="index, follow" />
