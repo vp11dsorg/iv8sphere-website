@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { BASE, LEGAL_NAME } from '../site';
+import { ROLES, CAREERS_FORM_ENDPOINT, CAREERS_FORM_EMAIL, TURNSTILE_SITEKEY } from '../data/careers';
+const desc = 'Careers at iv8Sphere — six open roles in security, systems, data and software. See the role, the stack, and what we look for, then apply.';
+---
+<Base description={desc}>
+<section><div class="container">
+<p class="eyebrow">Careers</p>
+<h1>Work with <em>iv8Sphere.</em></h1>
+<p class="lead">Six open roles. Pick one below — the full role opens right here, on this screen. No long scroll, no separate page per role.</p>
+<p><strong>Only selected candidates will be contacted.</strong></p>
+
+<div class="filter-bar" role="group" aria-label="Filter roles">
+  <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All roles</button>
+  <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security</button>
+  <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems</button>
+  <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data</button>
+  <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+  <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+  <input id="careers-search" type="search" placeholder="Search roles or stack…" aria-label="Search roles" maxlength="80" autocomplete="off" />
+</div>
+
+<div class="grid3" id="role-cards">
+{ROLES.map((r) => (
+  <article class="card role-card" data-role={r.slug} data-category={r.category} data-search={`${r.title} ${r.modernTitle} ${r.stack.join(' ')}`} tabindex="0" role="button" aria-label={`View ${r.title}`}>
+    <span class="tag">{r.categoryLabel}</span>
+    <h3>{r.title}</h3>
+    <p class="plain">{r.modernTitle}</p>
+    <p class="tech">{r.stack.join(' · ')}</p>
+    <span class="view-link">View role →</span>
+  </article>
+))}
+</div>
+</div></section>
+
+<section id="career-detail" style="padding-top:0"><div class="container">
+{ROLES.map((r, i) => (
+  <div class="role-detail card" data-role={r.slug} hidden={i !== 0}>
+    <span class="tag">{r.categoryLabel}</span>
+    <h2>{r.title}</h2>
+    <p><strong>Modern title:</strong> {r.modernTitle}</p>
+    <p class="lead">{r.overview}</p>
+    <h3>Main stack</h3>
+    <p>{r.stack.join(' · ')}</p>
+    <h3>Must-have — what we look for</h3>
+    <ul class="check">{r.mustHave.map((m) => <li>{m}</li>)}</ul>
+    <h3>Nice to have</h3>
+    <ul class="check">{r.niceToHave.map((n) => <li>{n}</li>)}</ul>
+    <p><strong>Only selected candidates will be contacted.</strong></p>
+    <button type="button" class="btn" data-apply-role={r.slug}>Apply for this role →</button>
+  </div>
+))}
+</div></section>
+
+<section style="padding-top:0"><div class="container"><div class="grid2">
+<div>
+  <p class="eyebrow">Apply</p>
+  <h2>Apply for a role.</h2>
+  <p>One short form. Pick the role, tell us who you are, and add a link to your LinkedIn or resume. <strong>Only selected candidates will be contacted.</strong></p>
+  <p style="font-size:14px">Your details go only to us, only for this application. No file uploads — link to your profile or resume instead.</p>
+</div>
+<div>
+<form id="apply-form" class="secure-form" data-endpoint={CAREERS_FORM_ENDPOINT} method="post" action={CAREERS_FORM_ENDPOINT}>
+  <input type="hidden" name="_subject" value="iv8Sphere job application" />
+  <label for="apply-name">Name</label>
+  <input id="apply-name" name="name" required maxlength="80" autocomplete="name" />
+  <label for="apply-email">Email</label>
+  <input id="apply-email" name="email" type="email" required maxlength="100" autocomplete="email" />
+  <label for="apply-role">Role</label>
+  <select id="apply-role" name="role">
+    {ROLES.map((r) => <option value={r.slug}>{r.title}</option>)}
+  </select>
+  <label for="apply-link">LinkedIn or resume link</label>
+  <input id="apply-link" name="link" type="url" required maxlength="200" placeholder="https://…" autocomplete="url" />
+  <label for="apply-message">Message</label>
+  <textarea id="apply-message" name="message" rows="4" maxlength="1000" placeholder="Why this role, in a few lines."></textarea>
+  <p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="light"></div>
+  <p class="form-note">Security check by Cloudflare Turnstile. Sample setup — applications go to {CAREERS_FORM_EMAIL} once the real form is connected.</p>
+  <button class="btn" type="submit">Send application →</button>
+  <p data-status hidden role="status"></p>
+  <div data-sample-box hidden style="margin-top:16px">
+    <p><strong>Your application (sample mode — not sent):</strong></p>
+    <pre data-sample-text style="white-space:pre-wrap;background:var(--bg);padding:16px;border-radius:12px;font-size:14px"></pre>
+  </div>
+</form>
+</div>
+</div></div></section>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src={`${BASE}/js/careers.js`} defer></script>
+<script src={`${BASE}/js/secure-form.js`} defer></script>
+</Base>
