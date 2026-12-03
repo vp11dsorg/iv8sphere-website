@@ -14,6 +14,8 @@ const shareText = encodeURIComponent(pageTitle);
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://code.jquery.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://formspree.io https://challenges.cloudflare.com; form-action 'self' https://formspree.io; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
 <title>{pageTitle}</title>
 <meta name="description" content={desc} />
 <meta name="robots" content="index, follow" />
@@ -36,7 +38,7 @@ const shareText = encodeURIComponent(pageTitle);
 <div class="announce">Your technology, designed, built and run by one team. <a href={`${BASE}/contact`}>Contact us →</a></div>
 <header class="site"><div class="container nav">
 <a class="brand" href={BASE + '/'} aria-label={`${BRAND_NAME} home`}><img class="mark" src={LOGO} alt={`${BRAND_NAME} logo — a brush-stroke 8 with tech nodes`} width="38" height="38" /><span>iv<span class="b8">8</span>Sphere</span></a>
-<button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav nav').classList.toggle('open')">☰</button>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
 <nav>
 <details class="nav-drop"><summary>Services</summary><div class="drop-panel">
 <a href={`${BASE}/services/website-services`}>Website Services</a>
@@ -47,6 +49,7 @@ const shareText = encodeURIComponent(pageTitle);
 <a href={`${BASE}/work`}>Work</a>
 <a href={`${BASE}/process`}>Process</a>
 <a href={`${BASE}/about`}>About</a>
+<a href={`${BASE}/careers`}>Careers</a>
 <a class="btn sm cta-menu" href={`${BASE}/contact`}>Contact us →</a>
 </nav>
 <a class="btn sm cta-header" href={`${BASE}/contact`}>Contact us</a>
@@ -64,7 +67,7 @@ const shareText = encodeURIComponent(pageTitle);
 <footer class="site-foot"><div class="container foot">
 <div><a class="brand" href={BASE + '/'}><img class="mark" src={LOGO} alt={`${BRAND_NAME} logo`} width="38" height="38" /><span style="color:#fff">iv<span class="b8">8</span>Sphere</span></a><p style="color:#AEBFD6;margin-top:12px">{BRAND_TAGLINE}<br/>Web design, hosting &amp; cloud.</p></div>
 <div><h4>Services</h4><a href={`${BASE}/services/website-services`}>Website Services</a><a href={`${BASE}/services/professional-services`}>Professional Services</a><a href={`${BASE}/services/managed-hosting`}>Managed Hosting</a><a href={`${BASE}/services`}>All services</a></div>
-<div><h4>Company</h4><a href={`${BASE}/about`}>About</a><a href={`${BASE}/work`}>Work</a><a href={`${BASE}/process`}>Process</a><a href={`${BASE}/contact`}>Contact</a></div>
+<div><h4>Company</h4><a href={`${BASE}/about`}>About</a><a href={`${BASE}/work`}>Work</a><a href={`${BASE}/process`}>Process</a><a href={`${BASE}/careers`}>Careers</a><a href={`${BASE}/contact`}>Contact</a></div>
 <div><h4>Follow</h4>
 <div class="socials" aria-label="Follow — share this page">
 <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
@@ -75,5 +78,6 @@ const shareText = encodeURIComponent(pageTitle);
 <p style="margin-top:16px">© 2026 {BRAND_NAME}. Canada.</p>
 </div>
 </div></footer>
+<script src={`${BASE}/js/site.js`} defer></script>
 </body>
 </html>
