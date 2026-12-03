@@ -403,3 +403,21 @@ form button{margin-top:20px}
 /* trust chips — Cultivators rhythm: one short plain paragraph, then a chip row of true claims only */
 .final .eyebrow{justify-content:center}
 .final h2 em{font-style:italic;color:var(--accent)}
+
+/* Careers — filter bar, role cards, detail panel, secure forms. */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0}
+.filter-btn{border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:inherit}
+.filter-btn.active{background:var(--ink);color:#fff}
+.filter-btn:hover{text-decoration:underline;text-underline-offset:3px}
+#careers-search{flex:1 1 220px;min-width:0;padding:10px 14px;border:2px solid var(--ink);border-radius:999px;font:inherit;font-size:15px;background:#fff}
+.role-card{cursor:pointer}
+.role-card.active{outline:3px solid var(--accent2-text);outline-offset:2px}
+.role-card .view-link{font-weight:800;color:var(--accent2-text)}
+.role-detail{margin-bottom:20px}
+.role-detail h3{margin-top:22px}
+.form-note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+[data-status]{margin-top:14px;padding:12px 16px;border-radius:10px;border:2px solid var(--ink);font-weight:600}
+[data-status][data-kind="ok"]{background:#EAF7EE}
+[data-status][data-kind="error"]{background:#FDECEC}
+[data-status][data-kind="sample"]{background:#FFF7E6}
