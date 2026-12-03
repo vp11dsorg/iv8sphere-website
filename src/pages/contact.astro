@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { BASE } from '../site';
-import { CONTACT_FORM_ENDPOINT, CONTACT_FORM_EMAIL, TURNSTILE_SITEKEY } from '../data/careers';
+import { CONTACT_FORM_ENDPOINT, TURNSTILE_SITEKEY } from '../data/careers';
 ---
 <Base description="Contact us with iv8 — tell us your goal, get a written scope and quote.">
 <section><div class="container"><div class="grid2">
-<div><p class="eyebrow">Ready when you are</p><h1>Tell us about <em>your project.</em></h1><p>One short form. We reply within 1 business day, with a written scope and quote — before you commit to anything.</p><p><strong>iv8Sphere</strong><br/>Based in Canada.</p><p><strong>Contact information</strong><br/>Email: not published yet.<br/>Phone: not published yet.<br/>Address: not published yet — these will be added here when confirmed.</p><p style="font-size:15px">Your details go only to us, only for this enquiry. No file uploads.</p></div>
+<div><p class="eyebrow">Ready when you are</p><h1>Tell us about <em>your project.</em></h1><p>One short form. We reply within 1 business day, with a written scope and quote — before you commit to anything.</p><p><strong>iv8Sphere</strong><br/>Based in Canada.</p><h3>Our offices</h3><p><strong>Office 1</strong><br/>Address to be added.</p><p><strong>Office 2</strong><br/>Address to be added.</p><p style="font-size:15px">Use the form to reach us. Your details go only to us, only for this enquiry. No file uploads.</p></div>
 <div>
 <form id="contact-form" class="secure-form" data-endpoint={CONTACT_FORM_ENDPOINT} method="post" action={CONTACT_FORM_ENDPOINT}>
 <input type="hidden" name="_subject" value="iv8Sphere contact enquiry" />
@@ -17,7 +17,7 @@ import { CONTACT_FORM_ENDPOINT, CONTACT_FORM_EMAIL, TURNSTILE_SITEKEY } from '..
 <label for="message">Message</label><textarea id="message" name="message" rows="5" maxlength="1000" placeholder="What do you need, and by when?"></textarea>
 <p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
 <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="light"></div>
-<p class="form-note">Security check by Cloudflare Turnstile. Sample setup — enquiries go to {CONTACT_FORM_EMAIL} once the real form is connected.</p>
+<p class="form-note">Security check by Cloudflare Turnstile. Your message is sent securely through the form.</p>
 <button class="btn" type="submit">Send message →</button>
 <p data-status hidden role="status"></p>
 <div data-sample-box hidden style="margin-top:16px">
