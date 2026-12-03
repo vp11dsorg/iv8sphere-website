@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" role="img" aria-label="iv8Sphere logo option B — brush-stroke 8">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" role="img" aria-label="iv8Sphere logo — brush-stroke 8, tech version">
   <defs>
-    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0077A8"/><stop offset=".55" stop-color="#0E7C5B"/><stop offset="1" stop-color="#5B4BC4"/>
+    <linearGradient id="gTech" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00C2FF"/><stop offset=".45" stop-color="#0077A8"/><stop offset=".75" stop-color="#5B4BC4"/><stop offset="1" stop-color="#7C5CFF"/>
     </linearGradient>
   </defs>
-  <!-- One continuous pen stroke, drawn as a figure-8 with a slight hand wobble, round caps. -->
-  <path d="M61 13 C 77 12 87 25 84 39 C 81 53 70 59 60 60 C 50 61 39 67 39 81 C 39 97 51 109 63 109 C 77 109 87 99 83 84 C 79 70 69 64 60 60 C 52 56 44 50 44 38 C 44 26 50 14 61 13 Z" fill="none" stroke="url(#gB)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Signature sweep underneath. -->
-  <path d="M28 116 C 52 122 84 120 102 106" fill="none" stroke="#5B4BC4" stroke-width="4" stroke-linecap="round"/>
+  <!-- Same single continuous brush-stroke figure-8 as logo B, unchanged. -->
+  <path d="M61 13 C 77 12 87 25 84 39 C 81 53 70 59 60 60 C 50 61 39 67 39 81 C 39 97 51 109 63 109 C 77 109 87 99 83 84 C 79 70 69 64 60 60 C 52 56 44 50 44 38 C 44 26 50 14 61 13 Z" fill="none" stroke="url(#gTech)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Thin lighter core line inside the stroke — the data / fibre line. -->
+  <path d="M61 13 C 77 12 87 25 84 39 C 81 53 70 59 60 60 C 50 61 39 67 39 81 C 39 97 51 109 63 109 C 77 109 87 99 83 84 C 79 70 69 64 60 60 C 52 56 44 50 44 38 C 44 26 50 14 61 13 Z" fill="none" stroke="#DFF6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <!-- Signature sweep underneath, now in the tech gradient. -->
+  <path d="M28 116 C 52 122 84 120 102 106" fill="none" stroke="url(#gTech)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Circuit / neural nodes: stroke start-end (cyan), loop crossover (green), sweep end (violet). -->
+  <circle cx="61" cy="13" r="5" fill="#00C2FF" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="4" fill="#0E7C5B" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="102" cy="106" r="4" fill="#7C5CFF" stroke="#fff" stroke-width="1.5"/>
+  <!-- One small AI spark at the top loop — subtle, not gimmicky. -->
+  <path d="M97 4 L99 10 L105 12 L99 14 L97 20 L95 14 L89 12 L95 10 Z" fill="#00C2FF"/>
 </svg>
