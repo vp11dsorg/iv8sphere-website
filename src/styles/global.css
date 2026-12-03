@@ -125,6 +125,8 @@ header.site{position:sticky;top:0;background:rgba(250,247,242,.97);backdrop-filt
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.02em;min-width:0;flex:0 0 auto}
 .brand img{height:40px;width:auto;display:block}
 .brand span{white-space:nowrap}
+.brand .b8{color:var(--accent2-text)}
+footer.site-foot .brand .b8{color:var(--accent)}
 .nav nav{display:flex;gap:24px;margin-left:auto;align-items:center}
 .nav nav a{text-decoration:none;font-weight:600;color:var(--ink);font-size:15px;white-space:nowrap}
 .nav nav a:not(.btn):hover{color:var(--accent2-text);text-decoration:underline;text-underline-offset:3px}
